@@ -2,7 +2,7 @@
   "created_at": 1792538908.7005496,
   "created_at_utc": "2026-10-20T23:28:28.700550+00:00",
   "data_branch": "oracle-public-study-data-20261020",
-  "error_count": 52251,
+  "error_count": 52252,
   "fee_sources": [
     "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
     "https://docs.kalshi.com/getting_started/fee_rounding"
@@ -6295,7 +6295,7 @@
     }
   ],
   "finished": false,
-  "last_observation": 1797106473.630495,
+  "last_observation": 1797106519.0499969,
   "market_source": "https://api.elections.kalshi.com/trade-api/v2",
   "mode": "rolling",
   "original_study_stop": 1792683000,
@@ -70329,21 +70329,69 @@
         "fee_type": "quadratic"
       },
       "first_observed_at": 1797105603.6965775,
-      "last_observed_at": 1797106473.630495,
+      "last_observed_at": 1797106499.0068555,
       "official": {
         "fetch": {
-          "age": "2",
-          "date": "Sat, 12 Dec 2026 20:14:24 GMT",
-          "received_at": 1797106466.6745377,
-          "requested_at": 1797106466.6001182,
-          "sha256": "071ca000cf4816bfe4b21f82c9f5c87922127edbbb188cda885e9811829d257e"
+          "age": null,
+          "date": "Sat, 12 Dec 2026 20:15:09 GMT",
+          "received_at": 1797106509.5213566,
+          "requested_at": 1797106509.4673371,
+          "sha256": "bcfbbce8abb135253a6fdd88f87ad08583a86d7e2b2c022fe8ea569017eeaf11"
         },
         "market": {
           "close_time": "2026-12-12T20:15:00Z",
           "expiration_time": null,
-          "no_ask_dollars": "0.0790",
-          "no_bid_dollars": "0.0700",
+          "no_ask_dollars": "1.0000",
+          "no_bid_dollars": "0.0000",
           "open_time": "2026-12-12T20:00:00Z",
+          "price_level_structure": "tapered_deci_cent",
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ],
+          "result": "yes",
+          "settlement_ts": null,
+          "status": "determined",
+          "ticker": "KXBTC15M-26DEC121515-15",
+          "yes_ask_dollars": "1.0000",
+          "yes_bid_dollars": "0.0000"
+        }
+      },
+      "open_ts": 1797105600.0,
+      "samples": 177,
+      "ticker": "KXBTC15M-26DEC121515-15"
+    },
+    "KXBTC15M-26DEC121530-30": {
+      "close_ts": 1797107400.0,
+      "first_observed_at": 1797106509.1607847,
+      "last_observed_at": 1797106519.0499969,
+      "official": {
+        "fetch": {
+          "age": null,
+          "date": "Sat, 12 Dec 2026 20:15:09 GMT",
+          "received_at": 1797106509.5463421,
+          "requested_at": 1797106509.467478,
+          "sha256": "49e3fcd07f0806508340b338db6d1eb04b4692a9ce40f42f5aefbe3fdc8579d6"
+        },
+        "market": {
+          "close_time": "2026-12-12T20:30:00Z",
+          "expiration_time": null,
+          "no_ask_dollars": "1.0000",
+          "no_bid_dollars": "1.0000",
+          "open_time": "2026-12-12T20:15:00Z",
           "price_level_structure": "tapered_deci_cent",
           "price_ranges": [
             {
@@ -70365,14 +70413,14 @@
           "result": "",
           "settlement_ts": null,
           "status": "active",
-          "ticker": "KXBTC15M-26DEC121515-15",
-          "yes_ask_dollars": "0.9300",
-          "yes_bid_dollars": "0.9210"
+          "ticker": "KXBTC15M-26DEC121530-30",
+          "yes_ask_dollars": "0.0000",
+          "yes_bid_dollars": "0.0000"
         }
       },
-      "open_ts": 1797105600.0,
-      "samples": 172,
-      "ticker": "KXBTC15M-26DEC121515-15"
+      "open_ts": 1797106500.0,
+      "samples": 3,
+      "ticker": "KXBTC15M-26DEC121530-30"
     },
     "KXBTC15M-26NOV010000-00": {
       "call": {
@@ -313643,7 +313691,7 @@
     }
   },
   "run_url": "https://github.com/RubysRealm/RubysRealm/actions/runs/48987973781",
-  "samples": 824123,
+  "samples": 824131,
   "schema_version": 1,
   "segments": [
     {
@@ -315214,7 +315262,7 @@
     },
     {
       "end": null,
-      "errors": 1,
+      "errors": 2,
       "segment": "48987973781-2",
       "start": 1797105320.9530902
     }
