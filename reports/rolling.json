@@ -19,18 +19,19 @@
       "tied_configurations": 2
     },
     "elapsed_ready": true,
-    "end": 1797160480.4646645,
+    "end": 1797160509.4707103,
     "excluded": {
       "late_or_missing_entry": 65,
       "no_affordable_entry_depth": 11,
       "no_locked_call": 137,
       "quote_gap_over_20s": 887,
-      "sitout": 472
+      "sitout": 472,
+      "unverified_settlement": 1
     },
-    "expected_rounds": 5134,
+    "expected_rounds": 5135,
     "included_call_opportunities": 3397,
     "missing_rounds": 165,
-    "observed_rounds": 4969,
+    "observed_rounds": 4970,
     "start": 1792539000,
     "status": "partial_sample",
     "top_setups": [
@@ -54,8 +55,10 @@
       }
     ]
   },
-  "as_of": 1797160480.4646645,
+  "as_of": 1797160509.4707103,
   "beneficial_active_keys": [
+    "[92, null, 65]",
+    "[93, null, 65]",
     "[94, null, 65]",
     "[95, null, 65]",
     "[96, null, 65]",
@@ -169,8 +172,8 @@
     99,
     null
   ],
-  "generated_at": "2026-12-13T11:14:44.509267+00:00",
-  "last_observation": 1797160480.2487526,
+  "generated_at": "2026-12-13T11:15:13.508068+00:00",
+  "last_observation": 1797160509.0610116,
   "mode": "rolling",
   "money_scale": 10000,
   "period_hours": [
@@ -179,6 +182,52 @@
     36
   ],
   "recent_beneficial": [
+    {
+      "average_entry_cents": 73.482759,
+      "beats_no_trade": true,
+      "break_even_purchases": 0,
+      "end": 1797160509.4707103,
+      "identified_at": 1797160509.4707103,
+      "key": "[92, null, 65]",
+      "lookback_hours": 12,
+      "losing_purchases": 2,
+      "max_buy_cents": 92,
+      "net_profit": 6.1723,
+      "profitable_purchases": 27,
+      "purchases": 29,
+      "rank": 1,
+      "returned": 28.3393,
+      "roi_pct": 27.844543691072314,
+      "skipped_by_cap": 0,
+      "spent": 22.167,
+      "start": 1797117309.4707103,
+      "stop_loss_pct": 65,
+      "take_profit_gain_pct": null,
+      "tied_configurations": 9
+    },
+    {
+      "average_entry_cents": 73.482759,
+      "beats_no_trade": true,
+      "break_even_purchases": 0,
+      "end": 1797160509.4707103,
+      "identified_at": 1797160509.4707103,
+      "key": "[93, null, 65]",
+      "lookback_hours": 12,
+      "losing_purchases": 2,
+      "max_buy_cents": 93,
+      "net_profit": 6.1723,
+      "profitable_purchases": 27,
+      "purchases": 29,
+      "rank": 1,
+      "returned": 28.3393,
+      "roi_pct": 27.844543691072314,
+      "skipped_by_cap": 0,
+      "spent": 22.167,
+      "start": 1797117309.4707103,
+      "stop_loss_pct": 65,
+      "take_profit_gain_pct": null,
+      "tied_configurations": 9
+    },
     {
       "average_entry_cents": 72.878095,
       "beats_no_trade": true,
@@ -247,61 +296,9 @@
       "stop_loss_pct": 65,
       "take_profit_gain_pct": 36,
       "tied_configurations": 5
-    },
-    {
-      "average_entry_cents": 72.878095,
-      "beats_no_trade": true,
-      "break_even_purchases": 0,
-      "end": 1797158712.8733156,
-      "identified_at": 1797158712.8733156,
-      "key": "[99, 36, 65]",
-      "lookback_hours": 36,
-      "losing_purchases": 17,
-      "max_buy_cents": 99,
-      "net_profit": 9.0992,
-      "profitable_purchases": 88,
-      "purchases": 105,
-      "rank": 1,
-      "returned": 88.4256,
-      "roi_pct": 11.470582302991186,
-      "skipped_by_cap": 0,
-      "spent": 79.3264,
-      "start": 1797029112.8733156,
-      "stop_loss_pct": 65,
-      "take_profit_gain_pct": 36,
-      "tied_configurations": 5
-    },
-    {
-      "average_entry_cents": 72.878095,
-      "beats_no_trade": true,
-      "break_even_purchases": 0,
-      "end": 1797158712.8733156,
-      "identified_at": 1797158712.8733156,
-      "key": "[null, 36, 65]",
-      "lookback_hours": 36,
-      "losing_purchases": 17,
-      "max_buy_cents": null,
-      "net_profit": 9.0992,
-      "profitable_purchases": 88,
-      "purchases": 105,
-      "rank": 1,
-      "returned": 88.4256,
-      "roi_pct": 11.470582302991186,
-      "skipped_by_cap": 0,
-      "spent": 79.3264,
-      "start": 1797029112.8733156,
-      "stop_loss_pct": 65,
-      "take_profit_gain_pct": 36,
-      "tied_configurations": 5
     }
   ],
   "rounds": [
-    {
-      "close_ts": 1797027300.0,
-      "excluded": "sitout",
-      "open_ts": 1797026400.0,
-      "ticker": "KXBTC15M-26DEC111715-15"
-    },
     {
       "close_ts": 1797028200.0,
       "open_ts": 1797027300.0,
@@ -241612,6 +241609,12 @@
       "excluded": "quote_gap_over_20s",
       "open_ts": 1797158700.0,
       "ticker": "KXBTC15M-26DEC130600-00"
+    },
+    {
+      "close_ts": 1797160500.0,
+      "excluded": "unverified_settlement",
+      "open_ts": 1797159600.0,
+      "ticker": "KXBTC15M-26DEC130615-15"
     }
   ],
   "schema_version": 1,
