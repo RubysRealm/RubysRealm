@@ -19,18 +19,19 @@
       "tied_configurations": 2
     },
     "elapsed_ready": true,
-    "end": 1797468295.255929,
+    "end": 1797468313.429483,
     "excluded": {
       "late_or_missing_entry": 68,
       "no_affordable_entry_depth": 12,
       "no_locked_call": 138,
       "quote_gap_over_20s": 902,
-      "sitout": 543
+      "sitout": 543,
+      "unverified_settlement": 1
     },
-    "expected_rounds": 5476,
+    "expected_rounds": 5477,
     "included_call_opportunities": 3618,
     "missing_rounds": 195,
-    "observed_rounds": 5281,
+    "observed_rounds": 5282,
     "start": 1792539000,
     "status": "partial_sample",
     "top_setups": [
@@ -54,7 +55,7 @@
       }
     ]
   },
-  "as_of": 1797468295.255929,
+  "as_of": 1797468313.429483,
   "beneficial_active_keys": [
     "[74, null, 95]",
     "[74, 73, 95]",
@@ -169,8 +170,8 @@
     99,
     null
   ],
-  "generated_at": "2026-12-17T00:44:59.866010+00:00",
-  "last_observation": 1797468295.0303533,
+  "generated_at": "2026-12-17T00:45:17.963422+00:00",
+  "last_observation": 1797468312.9096544,
   "mode": "rolling",
   "money_scale": 10000,
   "period_hours": [
@@ -296,12 +297,6 @@
     }
   ],
   "rounds": [
-    {
-      "close_ts": 1797335100.0,
-      "excluded": "sitout",
-      "open_ts": 1797334200.0,
-      "ticker": "KXBTC15M-26DEC150645-45"
-    },
     {
       "close_ts": 1797336000.0,
       "open_ts": 1797335100.0,
@@ -221293,6 +221288,12 @@
       ],
       "spent_units": 7632,
       "ticker": "KXBTC15M-26DEC161930-30"
+    },
+    {
+      "close_ts": 1797468300.0,
+      "excluded": "unverified_settlement",
+      "open_ts": 1797467400.0,
+      "ticker": "KXBTC15M-26DEC161945-45"
     }
   ],
   "schema_version": 1,
