@@ -6902,10 +6902,15 @@
       "at": 1797570583.2967796,
       "fee_multiplier": 1,
       "fee_type": "quadratic"
+    },
+    {
+      "at": 1797571941.3812866,
+      "fee_multiplier": 1,
+      "fee_type": "quadratic"
     }
   ],
   "finished": false,
-  "last_observation": 1797571815.221777,
+  "last_observation": 1797571986.4108694,
   "market_source": "https://api.elections.kalshi.com/trade-api/v2",
   "mode": "rolling",
   "original_study_stop": 1792683000,
@@ -101104,18 +101109,66 @@
       "last_observed_at": 1797571802.8339798,
       "official": {
         "fetch": {
-          "age": "3",
-          "date": "Fri, 18 Dec 2026 05:30:00 GMT",
-          "received_at": 1797571803.085637,
-          "requested_at": 1797571803.0496073,
-          "sha256": "f17be9b9bac5f69f4f6f5502a6a86b66b9d5478edd4ab1d86af5ff4e5fce66ad"
+          "age": null,
+          "date": "Fri, 18 Dec 2026 05:32:21 GMT",
+          "received_at": 1797571941.4664876,
+          "requested_at": 1797571941.3853562,
+          "sha256": "872f76de36a36c936777e2e6974675cd5d1637377c5651f18dae60c21d7bc903"
         },
         "market": {
           "close_time": "2026-12-18T05:30:00Z",
           "expiration_time": null,
           "no_ask_dollars": "1.0000",
-          "no_bid_dollars": "0.9990",
+          "no_bid_dollars": "0.0000",
           "open_time": "2026-12-18T05:15:00Z",
+          "price_level_structure": "tapered_deci_cent",
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ],
+          "result": "no",
+          "settlement_ts": "2026-12-18T05:30:03.803219Z",
+          "status": "finalized",
+          "ticker": "KXBTC15M-26DEC180030-30",
+          "yes_ask_dollars": "1.0000",
+          "yes_bid_dollars": "0.0000"
+        }
+      },
+      "open_ts": 1797570900.0,
+      "samples": 175,
+      "ticker": "KXBTC15M-26DEC180030-30"
+    },
+    "KXBTC15M-26DEC180045-45": {
+      "close_ts": 1797572700.0,
+      "first_observed_at": 1797571808.8840067,
+      "last_observed_at": 1797571986.4108694,
+      "official": {
+        "fetch": {
+          "age": null,
+          "date": "Fri, 18 Dec 2026 05:33:03 GMT",
+          "received_at": 1797571983.4041746,
+          "requested_at": 1797571983.347541,
+          "sha256": "e6683684f6a8b259cef628ee8b6aa0325ad0569d21d9f3166056b41a962ff5ff"
+        },
+        "market": {
+          "close_time": "2026-12-18T05:45:00Z",
+          "expiration_time": null,
+          "no_ask_dollars": "0.0770",
+          "no_bid_dollars": "0.0760",
+          "open_time": "2026-12-18T05:30:00Z",
           "price_level_structure": "tapered_deci_cent",
           "price_ranges": [
             {
@@ -101136,22 +101189,14 @@
           ],
           "result": "",
           "settlement_ts": null,
-          "status": "closed",
-          "ticker": "KXBTC15M-26DEC180030-30",
-          "yes_ask_dollars": "0.0010",
-          "yes_bid_dollars": "0.0000"
+          "status": "active",
+          "ticker": "KXBTC15M-26DEC180045-45",
+          "yes_ask_dollars": "0.9240",
+          "yes_bid_dollars": "0.9230"
         }
       },
-      "open_ts": 1797570900.0,
-      "samples": 175,
-      "ticker": "KXBTC15M-26DEC180030-30"
-    },
-    "KXBTC15M-26DEC180045-45": {
-      "close_ts": 1797572700.0,
-      "first_observed_at": 1797571808.8840067,
-      "last_observed_at": 1797571815.221777,
       "open_ts": 1797571800.0,
-      "samples": 2,
+      "samples": 12,
       "ticker": "KXBTC15M-26DEC180045-45"
     },
     "KXBTC15M-26NOV010000-00": {
@@ -344423,7 +344468,7 @@
     }
   },
   "run_url": "https://github.com/RubysRealm/RubysRealm/actions/runs/50232690835",
-  "samples": 906357,
+  "samples": 906367,
   "schema_version": 1,
   "segments": [
     {
