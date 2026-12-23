@@ -7470,7 +7470,7 @@
     }
   ],
   "finished": false,
-  "last_observation": 1797994768.717245,
+  "last_observation": 1797994819.2211974,
   "market_source": "https://api.elections.kalshi.com/trade-api/v2",
   "mode": "rolling",
   "original_study_stop": 1792683000,
@@ -129560,21 +129560,69 @@
         "fee_type": "quadratic"
       },
       "first_observed_at": 1797993913.2264822,
-      "last_observed_at": 1797994768.717245,
+      "last_observed_at": 1797994804.5162568,
       "official": {
         "fetch": {
-          "age": "3",
-          "date": "Wed, 23 Dec 2026 02:59:20 GMT",
-          "received_at": 1797994763.8421562,
-          "requested_at": 1797994763.792198,
-          "sha256": "893780b95c6cd4858b1f745cdff691d28dcec5fd4a7a4d6501fd5a6a80b931f7"
+          "age": "4",
+          "date": "Wed, 23 Dec 2026 03:00:15 GMT",
+          "received_at": 1797994819.3721118,
+          "requested_at": 1797994819.3281412,
+          "sha256": "0328307af8501499d3a5621f905df509d816eac87d89a4b37314b8abaf47a57a"
         },
         "market": {
           "close_time": "2026-12-23T03:00:00Z",
           "expiration_time": null,
-          "no_ask_dollars": "0.0010",
+          "no_ask_dollars": "1.0000",
           "no_bid_dollars": "0.0000",
           "open_time": "2026-12-23T02:45:00Z",
+          "price_level_structure": "tapered_deci_cent",
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ],
+          "result": "yes",
+          "settlement_ts": "2026-12-23T03:00:03.95309Z",
+          "status": "finalized",
+          "ticker": "KXBTC15M-26DEC222200-00",
+          "yes_ask_dollars": "1.0000",
+          "yes_bid_dollars": "0.0000"
+        }
+      },
+      "open_ts": 1797993900.0,
+      "samples": 150,
+      "ticker": "KXBTC15M-26DEC222200-00"
+    },
+    "KXBTC15M-26DEC222215-15": {
+      "close_ts": 1797995700.0,
+      "first_observed_at": 1797994809.3782406,
+      "last_observed_at": 1797994819.2211974,
+      "official": {
+        "fetch": {
+          "age": null,
+          "date": "Wed, 23 Dec 2026 03:00:19 GMT",
+          "received_at": 1797994819.3762023,
+          "requested_at": 1797994819.328395,
+          "sha256": "5b11c0997b32676a16aba13a1d2acee995f5c79923941e92a56d463fd7410af7"
+        },
+        "market": {
+          "close_time": "2026-12-23T03:15:00Z",
+          "expiration_time": null,
+          "no_ask_dollars": "0.3800",
+          "no_bid_dollars": "0.3700",
+          "open_time": "2026-12-23T03:00:00Z",
           "price_level_structure": "tapered_deci_cent",
           "price_ranges": [
             {
@@ -129596,14 +129644,14 @@
           "result": "",
           "settlement_ts": null,
           "status": "active",
-          "ticker": "KXBTC15M-26DEC222200-00",
-          "yes_ask_dollars": "1.0000",
-          "yes_bid_dollars": "0.9990"
+          "ticker": "KXBTC15M-26DEC222215-15",
+          "yes_ask_dollars": "0.6300",
+          "yes_bid_dollars": "0.6200"
         }
       },
-      "open_ts": 1797993900.0,
-      "samples": 143,
-      "ticker": "KXBTC15M-26DEC222200-00"
+      "open_ts": 1797994800.0,
+      "samples": 2,
+      "ticker": "KXBTC15M-26DEC222215-15"
     },
     "KXBTC15M-26NOV010000-00": {
       "call": {
@@ -372874,7 +372922,7 @@
     }
   },
   "run_url": "https://github.com/RubysRealm/RubysRealm/actions/runs/50993783534",
-  "samples": 981084,
+  "samples": 981093,
   "schema_version": 1,
   "segments": [
     {
