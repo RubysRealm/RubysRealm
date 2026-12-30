@@ -1,0 +1,103 @@
+name: Takurada source access verification
+
+on:
+  push:
+    branches:
+      - verify-takurada-source-20261230
+    paths:
+      - .github/workflows/takurada-source-check.yml
+
+permissions:
+  contents: read
+
+jobs:
+  verify-public-source-access:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Set up production Python version
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install production downloader
+        run: python -m pip install --upgrade pip yt-dlp
+
+      - name: Verify source metadata and response headers only
+        run: |
+          python - <<'PY'
+          import json, re, sys, urllib.error, urllib.request
+          import yt_dlp
+          from yt_dlp.version import __version__
+          
+          SOURCE = "https://www.youtube.com/channel/UCikCvzCd-sASATJTk7BYqhQ/videos"
+          EXPECTED_CHANNEL = "UCikCvzCd-sASATJTk7BYqhQ"
+          
+          class SafeLogger:
+              def debug(self, message):
+                  pass
+              def warning(self, message):
+                  print("WARNING:", re.sub(r"https?://\S+", "[URL]", str(message)))
+              def error(self, message):
+                  print("ERROR:", re.sub(r"https?://\S+", "[URL]", str(message)))
+          
+          common = {
+              "quiet": True, "no_warnings": False, "logger": SafeLogger(),
+              "skip_download": True, "socket_timeout": 15,
+              "retries": 0, "extractor_retries": 0,
+          }
+          print(json.dumps({"yt_dlp_version": __version__, "mode": "metadata-and-headers-only"}))
+          with yt_dlp.YoutubeDL({**common, "extract_flat": "in_playlist", "playlistend": 6}) as ydl:
+              catalog = ydl.extract_info(SOURCE, download=False)
+          entries = [entry for entry in catalog.get("entries", []) if entry]
+          print(json.dumps({
+              "channel_id": catalog.get("channel_id"),
+              "catalog_title": catalog.get("title"),
+              "episodes": [{"id": e.get("id"), "title": e.get("title"), "duration": e.get("duration")} for e in entries],
+          }))
+          assert catalog.get("channel_id") == EXPECTED_CHANNEL
+          assert entries, "No episodes in source catalog"
+          episode_url = entries[0].get("webpage_url") or entries[0].get("url")
+          assert episode_url and episode_url.startswith("https://www.youtube.com/")
+          with yt_dlp.YoutubeDL({**common, "noplaylist": True, "format": "bv*+ba/b"}) as ydl:
+              episode = ydl.extract_info(episode_url, download=False)
+          assert episode.get("channel_id") == EXPECTED_CHANNEL
+          assert episode.get("availability") in (None, "public")
+          assert not episode.get("is_live")
+          formats = episode.get("requested_formats") or [episode]
+          print(json.dumps({
+              "episode_id": episode.get("id"), "title": episode.get("title"),
+              "duration": episode.get("duration"), "availability": episode.get("availability"),
+              "formats": [{"id": f.get("format_id"), "ext": f.get("ext"),
+                           "vcodec": f.get("vcodec"), "acodec": f.get("acodec"),
+                           "width": f.get("width"), "height": f.get("height"),
+                           "protocol": f.get("protocol"), "has_drm": f.get("has_drm")} for f in formats],
+          }))
+          assert all(not f.get("has_drm") for f in formats), "Protected formats excluded"
+          
+          def headers_only(fmt, method):
+              headers = dict(episode.get("http_headers") or {})
+              headers.update(fmt.get("http_headers") or {})
+              request = urllib.request.Request(fmt["url"], headers=headers, method=method)
+              try:
+                  with urllib.request.urlopen(request, timeout=15) as response:
+                      return {"method": method, "status": response.status,
+                              "content_type": response.headers.get("Content-Type")}
+              except urllib.error.HTTPError as error:
+                  status = error.code
+                  error.close()
+                  return {"method": method, "status": status}
+              except Exception as error:
+                  return {"method": method, "error_type": type(error).__name__}
+          
+          results = []
+          for fmt in formats:
+              assert fmt.get("protocol") == "https", "Unexpected transport; no access probe performed"
+              result = {"format_id": fmt.get("format_id"), "head": headers_only(fmt, "HEAD")}
+              results.append(result)
+          print(json.dumps({"access_results": results, "media_body_bytes_read": 0}))
+          verified = all(200 <= r["head"].get("status", 0) < 300 for r in results)
+          print(json.dumps({"source_access_verified": verified}))
+          sys.exit(0 if verified else 1)
+          
+          PY
