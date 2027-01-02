@@ -2,7 +2,7 @@
   "created_at": 1792538908.7005496,
   "created_at_utc": "2026-10-20T23:28:28.700550+00:00",
   "data_branch": "oracle-public-study-data-20261020",
-  "error_count": 64010,
+  "error_count": 64011,
   "fee_sources": [
     "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
     "https://docs.kalshi.com/getting_started/fee_rounding"
@@ -8700,7 +8700,7 @@
     }
   ],
   "finished": false,
-  "last_observation": 1798892998.03887,
+  "last_observation": 1798893019.0008562,
   "market_source": "https://api.elections.kalshi.com/trade-api/v2",
   "mode": "rolling",
   "original_study_stop": 1792683000,
@@ -435044,18 +435044,66 @@
       "last_observed_at": 1798892998.03887,
       "official": {
         "fetch": {
-          "age": "4",
-          "date": "Sat, 02 Jan 2027 12:29:49 GMT",
-          "received_at": 1798892993.3231099,
-          "requested_at": 1798892993.2735243,
-          "sha256": "59902c297edef50b299316ba8790b4018b3d6223531068dc17a4197eb5a94c43"
+          "age": null,
+          "date": "Sat, 02 Jan 2027 12:30:09 GMT",
+          "received_at": 1798893009.260459,
+          "requested_at": 1798893009.1928654,
+          "sha256": "c1e851308b1abd1c779e03e1b3039721500db6433e0d1346af4bfd170527bb06"
         },
         "market": {
           "close_time": "2027-01-02T12:30:00Z",
           "expiration_time": null,
           "no_ask_dollars": "1.0000",
-          "no_bid_dollars": "0.9990",
+          "no_bid_dollars": "0.0000",
           "open_time": "2027-01-02T12:15:00Z",
+          "price_level_structure": "tapered_deci_cent",
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ],
+          "result": "no",
+          "settlement_ts": null,
+          "status": "determined",
+          "ticker": "KXBTC15M-27JAN020730-30",
+          "yes_ask_dollars": "1.0000",
+          "yes_bid_dollars": "0.0000"
+        }
+      },
+      "open_ts": 1798892100.0,
+      "samples": 176,
+      "ticker": "KXBTC15M-27JAN020730-30"
+    },
+    "KXBTC15M-27JAN020745-45": {
+      "close_ts": 1798893900.0,
+      "first_observed_at": 1798893008.9046946,
+      "last_observed_at": 1798893019.0008562,
+      "official": {
+        "fetch": {
+          "age": "1",
+          "date": "Sat, 02 Jan 2027 12:30:08 GMT",
+          "received_at": 1798893009.2622194,
+          "requested_at": 1798893009.1927328,
+          "sha256": "c7ae6be330b2a2916ec4aa7e8105753e021335986794adafcd5af9156cc1b74d"
+        },
+        "market": {
+          "close_time": "2027-01-02T12:45:00Z",
+          "expiration_time": null,
+          "no_ask_dollars": "0.4900",
+          "no_bid_dollars": "0.4800",
+          "open_time": "2027-01-02T12:30:00Z",
           "price_level_structure": "tapered_deci_cent",
           "price_ranges": [
             {
@@ -435077,18 +435125,18 @@
           "result": "",
           "settlement_ts": null,
           "status": "active",
-          "ticker": "KXBTC15M-27JAN020730-30",
-          "yes_ask_dollars": "0.0010",
-          "yes_bid_dollars": "0.0000"
+          "ticker": "KXBTC15M-27JAN020745-45",
+          "yes_ask_dollars": "0.5200",
+          "yes_bid_dollars": "0.5100"
         }
       },
-      "open_ts": 1798892100.0,
-      "samples": 176,
-      "ticker": "KXBTC15M-27JAN020730-30"
+      "open_ts": 1798893000.0,
+      "samples": 3,
+      "ticker": "KXBTC15M-27JAN020745-45"
     }
   },
   "run_url": "https://github.com/RubysRealm/RubysRealm/actions/runs/53260933346",
-  "samples": 1142793,
+  "samples": 1142796,
   "schema_version": 1,
   "segments": [
     {
@@ -437271,7 +437319,7 @@
     },
     {
       "end": null,
-      "errors": 1,
+      "errors": 2,
       "segment": "53260933346-2",
       "start": 1798889817.1069338
     }
